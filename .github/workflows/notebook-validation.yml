@@ -1,0 +1,35 @@
+name: Notebook validation
+
+on:
+  push:
+    branches: [main, "maintenance/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate notebook structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("Task 2.ipynb")
+          notebook = json.loads(path.read_text(encoding="utf-8"))
+          assert notebook.get("nbformat", 0) >= 4, "Unsupported notebook format"
+          assert isinstance(notebook.get("cells"), list), "Notebook cells are missing"
+          assert notebook["cells"], "Notebook is empty"
+          for index, cell in enumerate(notebook["cells"]):
+              assert cell.get("cell_type") in {"code", "markdown", "raw"}, f"Invalid cell type at {index}"
+              assert isinstance(cell.get("source"), (str, list)), f"Invalid source at cell {index}"
+          print(f"Validated {len(notebook['cells'])} cells in {path}")
+          PY
