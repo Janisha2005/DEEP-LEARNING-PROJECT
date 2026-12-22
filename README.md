@@ -1,65 +1,38 @@
-**NAME:** JANISHA.S
+# Amazon Product Review Sentiment Analysis
 
-**COMPANY:**  CODTECH IT SOLUTIONS
+A deep-learning internship task that classifies the sentiment of Amazon product reviews using a text-processing and neural-network workflow.
 
-**ID:** CT08DS643
+## Objective
 
-**Domain:** Data Science
+Prepare review text, train a binary sentiment classifier, and inspect training and validation behaviour.
 
-**Duration:** 12th December 2024 To 12th January 2024
+## Workflow
 
-**Mentor:** Neela Santhosh Kumar
+- Load the review dataset.
+- Clean and tokenize text.
+- Convert text to padded sequences and encode sentiment labels.
+- Train an embedding-based bidirectional LSTM model.
+- Plot training and validation accuracy and loss.
+- Run a sample review through the trained model.
 
-## Overview of the project
-### Project: SENTIMENT ANALYSIS
-### Objective:
-**The objective of Amazon review sentiment analysis is to determine the sentiment (positive, negative, or neutral) expressed in customer reviews to gain insights into product performance, customer satisfaction, and areas for improvement. This helps businesses make data-driven decisions to enhance products, services, and customer experiences.** 
+## Tools
 
-### Key Activities: 
-**Data Loading:** 
+Python, Pandas, NumPy, TensorFlow/Keras, Scikit-learn, Matplotlib, Jupyter Notebook.
 
-Reads the dataset into a DataFrame.
+## Files
 
-**Preprocessing:** 
+- [Task 2.ipynb](./Task%202.ipynb) — preprocessing, model training, and evaluation workflow.
+- [amazon_reviews.csv](./amazon_reviews.csv) — review dataset.
 
-Cleans and tokenizes the text data, converts labels to numeric format.
+## Evaluation
 
-**Model Architecture:**
+The notebook contains the training history visualisations. Add final held-out precision, recall, F1, and confusion-matrix results here only after confirming them from a separate test evaluation.
 
-**Embedding layer:** Converts words into dense vectors.
+## Internship Context
 
-**BiLSTM layers:** Captures contextual information in both directions.
+CODTECH IT Solutions · Data Science Internship  
+Duration recorded in the internship materials: 12 December 2024 – 12 January 2025.
 
-**Dense layers:** Final classification layers.
+## Author
 
-**Training:**
-
-Trains the model using binary cross-entropy loss for a binary classification task.
-
-**Prediction:**
-
-Demonstrates prediction on a sample review.
-
-**Training History Visualization:**
-
-Plots both training and validation accuracy over epochs.
-
-Plots both training and validation loss over epochs.
-
-**Visualization with Matplotlib:**
-
-Creates a side-by-side comparison of accuracy and loss to evaluate model performance.
-
-
-### Technologies Used:
-**Python:** Programming language
-
-**Pandas:** Used for data manipulation
-
-**numpy:** Used for mathematical calculations
-
-**tensorflow:** Used for Tokenizer and pad_sequences
-
-**sklearn:** Used for train_test_split and LabelEncoder
-
-**matplotlib:** Used for visualizations
+Janisha S · [GitHub](https://github.com/Janisha2005) · [LinkedIn](https://www.linkedin.com/in/s-janisha)
