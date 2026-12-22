@@ -32,3 +32,21 @@ jobs:
               assert isinstance(cell.get("source"), (str, list)), f"Invalid source at cell {i}"
           print(f"Validated {len(cells)} cells in {path}")
           PY
+      - name: Compile notebook Python cells
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          notebook = json.loads(Path("Task 2.ipynb").read_text(encoding="utf-8"))
+          checked = 0
+          for index, cell in enumerate(notebook["cells"]):
+              if cell.get("cell_type") == "code":
+                  source = cell.get("source", "")
+                  if isinstance(source, list):
+                      source = "".join(source)
+                  if source.strip():
+                      compile(source, f"Task 2.ipynb cell {index}", "exec")
+                      checked += 1
+          assert checked > 0
+          print(f"Compiled {checked} Python code cells.")
+          PY
